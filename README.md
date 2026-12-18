@@ -4,7 +4,7 @@
 
 > Built for the **Build Your Bridge Hackathon** (Stellar Chile · Stellar Türkiye · Rise In) · Main track: **Payments & Remittances**
 
-🎥 **Demo video:** _add link here_ · 🌐 **Network:** Stellar Testnet
+🌐 **Live app:** https://bountybox-kappa.vercel.app · 🎥 **Demo video:** https://youtu.be/b3_4KBY-5u8 · ⛓️ **Network:** Stellar Testnet
 
 ---
 
@@ -88,7 +88,7 @@ Start the app:
 npm run dev
 ```
 
-Open http://localhost:3000, connect your wallet and click **Initialize** to create a bounty.
+Open http://localhost:3000 (or use the live app at https://bountybox-kappa.vercel.app), connect your wallet and click **Initialize** to create a bounty.
 
 **Test funds:** use Friendbot (in your wallet) for test XLM, add the USDC trustline (issuer `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`), then get testnet USDC from https://faucet.circle.com (Stellar Testnet).
 
@@ -109,4 +109,4 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS · shadcn/ui · Trustless W
 
 ## About the builder
 
-Built solo by **Akinola Akinbode** ([@theguynextd0r](https://github.com/theguynextd0r)), an IT support specialist working toward cybersecurity. Security researchers deserve to get paid reliably for responsible disclosure, and BountyBox makes the reward provable before the work starts.
+Built solo by [@theguynextd0r](https://github.com/theguynextd0r), an IT support specialist working toward cybersecurity. Security researchers deserve to get paid reliably for responsible disclosure, and BountyBox makes the reward provable before the work starts.
