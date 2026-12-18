@@ -1,6 +1,10 @@
-# 🛡️ BountyBox – bug bounties that always pay
+<p align="center"><img src="public/banner.png" alt="BountyBox: bug bounties that always pay" width="100%"></p>
 
-**BountyBox is a bug bounty escrow built on Stellar.** A company locks the bounty reward in USDC *before* the hunt starts. The security researcher submits their report, the company approves it, and the reward is released on-chain. If they disagree, a neutral reviewer settles the dispute.
+# BountyBox – bug bounties that always pay
+
+**Security researchers get paid anywhere in the world, in seconds, and the reward is guaranteed before the hunt starts.**
+
+BountyBox is a cross-border bug bounty payout app on Stellar. A company locks the bounty reward in USDC escrow *before* anyone starts hunting. The researcher submits their report, the company approves it, and the USDC lands in the researcher's Stellar wallet in seconds, wherever they live. If they disagree, a neutral reviewer settles the dispute.
 
 > Built for the **Build Your Bridge Hackathon** (Stellar Chile · Stellar Türkiye · Rise In) · Main track: **Payments & Remittances**
 
@@ -10,9 +14,9 @@
 
 ## The problem
 
-- Security researchers often report real vulnerabilities and **never get paid**, because the company goes silent, changes the rules or says "no budget".
-- Big bounty platforms are **too expensive** for most startups and SMEs in Africa and LatAm, so they run informal programmes with no guarantees.
-- Researchers in countries like Nigeria often **struggle to receive international payouts** through traditional rails.
+- **Researchers report real bugs and don't get paid.** Even on the largest crypto bounty platform, Immunefi, a project was removed for failing to pay at least $500,000 in bounties ([CryptoSlate](https://cryptoslate.com/a-silent-security-scandal-defi-bug-bounty-wall-of-shame-shows-millions-of-unpaid-bounties/)). Outside the big platforms, a researcher has only the company's word.
+- **The reward isn't visible up front.** A researcher can't check that a bounty is actually funded before spending days on it.
+- **Paying researchers across borders is slow.** Researchers are spread around the world, and bank transfers between countries can take days and lose money to fees. A Stellar USDC payment settles in seconds.
 
 ## The solution
 
@@ -43,6 +47,8 @@ The page also shows the **live value of rewards in local currency** using the **
 | **Stellar + Soroban** | Every bounty is its own escrow smart contract on Stellar testnet, holding **USDC** (Circle testnet USDC) |
 | **Trustless Work** (escrow) | Deploys, funds, approves, releases and disputes the single-release escrow, through the Escrow Blocks SDK and the Trustless Work API |
 | **Reflector** (price oracle) | Reads `assets` and `lastprice` from Reflector's Soroban oracle contracts (forex feed for local currency, CEX/DEX feed for XLM) through free read-only simulations, to show reward values in local currency |
+
+**Ecosystem bonus:** BountyBox combines **two** of the hackathon's ecosystem tools, **Trustless Work** (escrow) and **Reflector** (price oracle).
 | **Stellar Wallets Kit** | Wallet connection (Varial/Freighter, xBull, Albedo, LOBSTR) and transaction signing |
 
 Reflector testnet contracts used:

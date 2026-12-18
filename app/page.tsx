@@ -43,9 +43,8 @@ export default function Home() {
       <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white">
         <header className="mx-auto max-w-6xl flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-emerald-500/20 p-1.5">
-              <ShieldCheck className="h-6 w-6 text-emerald-400" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="BountyBox logo" className="h-9 w-9" />
             <span className="text-xl font-bold tracking-tight">BountyBox</span>
             <span className="ml-2 text-xs px-2 py-1 rounded-md bg-white/10 text-emerald-300">
               Stellar Testnet
