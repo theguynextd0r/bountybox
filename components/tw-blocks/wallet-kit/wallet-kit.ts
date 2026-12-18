@@ -1,8 +1,14 @@
 import type { ModuleInterface } from "@creit-tech/stellar-wallets-kit/types";
 type SdkModule = typeof import("@creit-tech/stellar-wallets-kit/sdk");
 type TypesModule = typeof import("@creit-tech/stellar-wallets-kit/types");
-type ModulesUtilsModule =
-  typeof import("@creit-tech/stellar-wallets-kit/modules/utils");
+type VarialModuleFile =
+  typeof import("@creit-tech/stellar-wallets-kit/modules/varial");
+type XBullModuleFile =
+  typeof import("@creit-tech/stellar-wallets-kit/modules/xbull");
+type AlbedoModuleFile =
+  typeof import("@creit-tech/stellar-wallets-kit/modules/albedo");
+type LobstrModuleFile =
+  typeof import("@creit-tech/stellar-wallets-kit/modules/lobstr");
 type StellarWalletsKitStatic = SdkModule["StellarWalletsKit"];
 type NetworksEnum = TypesModule["Networks"];
 
@@ -24,21 +30,37 @@ const loadWalletKit = async () => {
 
   if (!walletKitPromise) {
     walletKitPromise = (async () => {
-      const [sdk, types, modules] = await Promise.all([
+      // BountyBox loads only the Stellar wallets we support (Varial/Freighter,
+      // xBull, Albedo, LOBSTR). Skipping defaultModules() avoids the MetaMask
+      // module, which logged "Failed to connect to MetaMask" errors.
+      const [sdk, types, varial, xbull, albedo, lobstr] = await Promise.all([
         import("@creit-tech/stellar-wallets-kit/sdk") as Promise<SdkModule>,
         import("@creit-tech/stellar-wallets-kit/types") as Promise<TypesModule>,
         import(
-          "@creit-tech/stellar-wallets-kit/modules/utils"
-        ) as Promise<ModulesUtilsModule>,
+          "@creit-tech/stellar-wallets-kit/modules/varial"
+        ) as Promise<VarialModuleFile>,
+        import(
+          "@creit-tech/stellar-wallets-kit/modules/xbull"
+        ) as Promise<XBullModuleFile>,
+        import(
+          "@creit-tech/stellar-wallets-kit/modules/albedo"
+        ) as Promise<AlbedoModuleFile>,
+        import(
+          "@creit-tech/stellar-wallets-kit/modules/lobstr"
+        ) as Promise<LobstrModuleFile>,
       ]);
 
       const { StellarWalletsKit } = sdk;
       const { Networks } = types;
-      const { defaultModules } = modules;
 
       StellarWalletsKit.init({
         network: Networks.TESTNET, // Adjust this to the network you are using
-        modules: defaultModules(),
+        modules: [
+          new varial.VarialModule(),
+          new xbull.xBullModule(),
+          new albedo.AlbedoModule(),
+          new lobstr.LobstrModule(),
+        ],
       });
 
       return { StellarWalletsKit, Networks };

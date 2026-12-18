@@ -14,7 +14,11 @@ import {
   GetEscrowsFromIndexerResponse as Escrow,
   Role,
 } from "@trustless-work/escrow/types";
-// import { FundEscrowDialog } from "../../single-multi-release/fund-escrow/dialog/FundEscrow";
+import { FundEscrowDialog } from "../../single-multi-release/fund-escrow/dialog/FundEscrow";
+import { UpdateEscrowDialog } from "../../single-release/update-escrow/dialog/UpdateEscrow";
+import { DisputeEscrowButton } from "../../single-release/dispute-escrow/button/DisputeEscrow";
+import { ResolveDisputeDialog } from "../../single-release/resolve-dispute/dialog/ResolveDispute";
+import { ReleaseEscrowButton } from "../../single-release/release-escrow/button/ReleaseEscrow";
 
 interface ActionsProps {
   selectedEscrow: Escrow;
@@ -141,19 +145,19 @@ export const Actions = ({
       {hasConditionalButtons && (
         <div className="flex flex-col gap-2 w-full">
           {/* UpdateEscrowDialog component should be rendered based on the escrow type. It means that if the selectedEscrow.type is "single-release", then the UpdateEscrowDialog (from the single-release block) component should be rendered. If the selectedEscrow.type is "multi-release", then the UpdateEscrowDialog (from the multi-release block) component should be rendered. */}
-          {/* {shouldShowEditButton && <UpdateEscrowDialog />} */}
+          {shouldShowEditButton && <UpdateEscrowDialog />}
 
           {/* Works only with single-release escrows */}
           {/* Only appears if the escrow has balance */}
-          {/* {shouldShowDisputeButton && <DisputeEscrowButton />} */}
+          {shouldShowDisputeButton && <DisputeEscrowButton />}
 
           {/* Works only with single-release escrows */}
           {/* Only appears if the escrow is disputed */}
-          {/* {shouldShowResolveButton && <ResolveDisputeDialog />} */}
+          {shouldShowResolveButton && <ResolveDisputeDialog />}
 
           {/* Works only with single-release escrows */}
           {/* Only appears if all the milestones are approved */}
-          {/* {shouldShowReleaseFundsButton && <ReleaseEscrowButton />} */}
+          {shouldShowReleaseFundsButton && <ReleaseEscrowButton />}
 
           {/* Multi-release: Withdraw Remaining Funds */}
           {/* {shouldShowWithdrawRemaining && <WithdrawRemainingFundsDialog />} */}
@@ -161,7 +165,7 @@ export const Actions = ({
       )}
 
       {/* FundEscrow */}
-      {/* <FundEscrowDialog /> */}
+      <FundEscrowDialog />
     </div>
   );
 };

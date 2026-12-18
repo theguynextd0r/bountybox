@@ -9,6 +9,7 @@ import { EscrowProvider } from "@/components/tw-blocks/providers/EscrowProvider"
 import { EscrowDialogsProvider } from "@/components/tw-blocks/providers/EscrowDialogsProvider";
 import { EscrowAmountProvider } from "@/components/tw-blocks/providers/EscrowAmountProvider";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <EscrowProvider>
                 <EscrowDialogsProvider>
                   <EscrowAmountProvider>
-                    {children}
+                    <TooltipProvider>
+                      {children}
+                    </TooltipProvider>
                     <Toaster />
                   </EscrowAmountProvider>
                 </EscrowDialogsProvider>
