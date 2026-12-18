@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛡️ BountyBox – bug bounties that always pay
 
-## Getting Started
+**BountyBox is a bug bounty escrow built on Stellar.** A company locks the bounty reward in USDC *before* the hunt starts. The security researcher submits their report, the company approves it, and the reward is released on-chain. If they disagree, a neutral reviewer settles the dispute.
 
-First, run the development server:
+> Built for the **Build Your Bridge Hackathon** (Stellar Chile · Stellar Türkiye · Rise In) · Main track: **Payments & Remittances**
+
+🎥 **Demo video:** _add link here_ · 🌐 **Network:** Stellar Testnet
+
+---
+
+## The problem
+
+- Security researchers often report real vulnerabilities and **never get paid**, because the company goes silent, changes the rules or says "no budget".
+- Big bounty platforms are **too expensive** for most startups and SMEs in Africa and LatAm, so they run informal programmes with no guarantees.
+- Researchers in countries like Nigeria often **struggle to receive international payouts** through traditional rails.
+
+## The solution
+
+BountyBox puts the reward in a **Soroban smart-contract escrow** (via Trustless Work) the moment a bounty is created:
+
+1. **Company locks the reward.** The bounty is funded in USDC and held in escrow, so researchers can verify the money is really there.
+2. **Researcher reports the bug.** The researcher (service provider) marks the milestone as done, with a link to or summary of the report.
+3. **Approve and get paid.** The company approves and releases. USDC goes straight to the researcher's Stellar wallet, anywhere in the world, in seconds.
+4. **Disputes.** Either side can raise a dispute, and a neutral **dispute resolver** decides how the funds are split.
+
+The page also shows the **live value of rewards in local currency** using the **Reflector** price oracle, so researchers see what a USDC bounty is worth today. BountyBox asks Reflector which currencies its feed supports and picks the best match (NGN first, then other African and LatAm currencies). On testnet this is currently the **Argentine peso (ARS)**.
+
+### Roles
+
+| BountyBox role | Escrow role (Trustless Work) |
+|---|---|
+| Company (bounty owner) | Approver, Release Signer |
+| Security researcher | Service Provider, Receiver |
+| Neutral reviewer | Dispute Resolver |
+| BountyBox (1% fee) | Platform |
+
+---
+
+## Stellar tools used
+
+| Tool | How BountyBox uses it |
+|---|---|
+| **Stellar + Soroban** | Every bounty is its own escrow smart contract on Stellar testnet, holding **USDC** (Circle testnet USDC) |
+| **Trustless Work** (escrow) | Deploys, funds, approves, releases and disputes the single-release escrow, through the Escrow Blocks SDK and the Trustless Work API |
+| **Reflector** (price oracle) | Reads `assets` and `lastprice` from Reflector's Soroban oracle contracts (forex feed for local currency, CEX/DEX feed for XLM) through free read-only simulations, to show reward values in local currency |
+| **Stellar Wallets Kit** | Wallet connection (Varial/Freighter, xBull, Albedo, LOBSTR) and transaction signing |
+
+Reflector testnet contracts used:
+- Forex feed: `CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W`
+- CEX & DEX feed: `CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63`
+
+---
+
+## Demo on testnet
+
+Bounty **BB-002 – "Bug bounty: Checkout payment API"** was run end to end with two separate wallets:
+
+| Step | Who | Result |
+|---|---|---|
+| Create + fund 10 USDC | Company wallet | Escrow balance 10.00 USDC |
+| Mark report as done | Researcher wallet | Milestone completed |
+| Approve + release | Company wallet | **Researcher received 9.87 USDC**, platform 0.10 USDC (1%), Trustless Work 0.03 USDC (0.3%) |
+
+- Escrow contract: `CAI22JXA4I…NRAB` _(replace with the full ID and a link: `https://stellar.expert/explorer/testnet/contract/<ID>`)_
+- Researcher wallet: `GBZNPWOBGP…N7N3`
+
+---
+
+## Run it locally
+
+**Requirements:** Node.js 20+ (tested on Node 24), Git, and a Stellar wallet extension (Varial/Freighter recommended) set to **Testnet**.
+
+```bash
+git clone https://github.com/theguynextd0r/bountybox.git
+cd bountybox
+npm install
+```
+
+Create a file named `.env.local` in the project root with your **Trustless Work testnet API key** (get one at https://dapp.trustlesswork.com → Settings → API Keys → Testnet):
+
+```
+NEXT_PUBLIC_API_KEY=your_testnet_api_key
+```
+
+Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000, connect your wallet and click **Initialize** to create a bounty.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Test funds:** use Friendbot (in your wallet) for test XLM, add the USDC trustline (issuer `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`), then get testnet USDC from https://faucet.circle.com (Stellar Testnet).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> ⚠️ This is a **testnet demo**. The API key is exposed to the browser (`NEXT_PUBLIC_`), which is fine for testnet but would move to a server route before mainnet.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Tech stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js 16 · React 19 · TypeScript · Tailwind CSS · shadcn/ui · Trustless Work Escrow Blocks (`@trustless-work/blocks`, `@trustless-work/escrow`) · `@stellar/stellar-sdk` · Stellar Wallets Kit
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Roadmap
 
-## Deploy on Vercel
+- Bounty pages for researchers to browse open programmes
+- Severity tiers (low / medium / high / critical) as multi-release milestones
+- Private report hashing on-chain, so researchers can prove *when* they reported a bug
+- Passkey / embedded wallets so companies can fund bounties without a seed phrase
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## About the builder
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built solo by **Akinola Akinbode** ([@theguynextd0r](https://github.com/theguynextd0r)), an IT support specialist working toward cybersecurity. Security researchers deserve to get paid reliably for responsible disclosure, and BountyBox makes the reward provable before the work starts.
