@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useInitializeEscrowSchema } from "./schema";
 import { z } from "zod";
@@ -53,7 +53,9 @@ export function useInitializeEscrow({
     mode: "onChange",
   });
 
-  const milestones = form.watch("milestones");
+  // useWatch re-renders reliably when milestones change (form.watch did not here)
+  const milestones =
+    useWatch({ control: form.control, name: "milestones" }) ?? [];
   const isAnyMilestoneEmpty = milestones.some(
     (milestone) => milestone.description === ""
   );
@@ -61,13 +63,19 @@ export function useInitializeEscrow({
   const handleAddMilestone = () => {
     const currentMilestones = form.getValues("milestones");
     const updatedMilestones = [...currentMilestones, { description: "" }];
-    form.setValue("milestones", updatedMilestones);
+    form.setValue("milestones", updatedMilestones, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
   };
 
   const handleRemoveMilestone = (index: number) => {
     const currentMilestones = form.getValues("milestones");
     const updatedMilestones = currentMilestones.filter((_, i) => i !== index);
-    form.setValue("milestones", updatedMilestones);
+    form.setValue("milestones", updatedMilestones, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
   };
 
   const fillTemplateForm = () => {
