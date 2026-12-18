@@ -47,9 +47,9 @@ The page also shows the **live value of rewards in local currency** using the **
 | **Stellar + Soroban** | Every bounty is its own escrow smart contract on Stellar testnet, holding **USDC** (Circle testnet USDC) |
 | **Trustless Work** (escrow) | Deploys, funds, approves, releases and disputes the single-release escrow, through the Escrow Blocks SDK and the Trustless Work API |
 | **Reflector** (price oracle) | Reads `assets` and `lastprice` from Reflector's Soroban oracle contracts (forex feed for local currency, CEX/DEX feed for XLM) through free read-only simulations, to show reward values in local currency |
+| **Stellar Wallets Kit** | Wallet connection (Varial/Freighter, xBull, Albedo, LOBSTR) and transaction signing |
 
 **Ecosystem bonus:** BountyBox combines **two** of the hackathon's ecosystem tools, **Trustless Work** (escrow) and **Reflector** (price oracle).
-| **Stellar Wallets Kit** | Wallet connection (Varial/Freighter, xBull, Albedo, LOBSTR) and transaction signing |
 
 Reflector testnet contracts used:
 - Forex feed: `CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W`
