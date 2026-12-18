@@ -59,16 +59,20 @@ Reflector testnet contracts used:
 
 ## Demo on testnet
 
-Bounty **BB-002 – "Bug bounty: Checkout payment API"** was run end to end with two separate wallets:
+Two bounties were run end to end on Stellar testnet with two separate wallets (company and researcher). You can check both escrow contracts on-chain:
 
-| Step | Who | Result |
+| Bounty | Escrow contract | Result |
+|---|---|---|
+| **BB-003** – Mobile app login (shown in the demo video) | [`CAPVHY62AWT5WIQHKZCWI6KODVL5DPRGURD3JC5FXT5J2RDTCLJ44UYN`](https://stellar.expert/explorer/testnet/contract/CAPVHY62AWT5WIQHKZCWI6KODVL5DPRGURD3JC5FXT5J2RDTCLJ44UYN) | Funded 10 USDC, report approved, released |
+| **BB-002** – Checkout payment API | [`CAI22JXA4IGSXCOJ52KV3JXGC2LI7JLW2UUG25UG2JHQDOO5LJWPNRAB`](https://stellar.expert/explorer/testnet/contract/CAI22JXA4IGSXCOJ52KV3JXGC2LI7JLW2UUG25UG2JHQDOO5LJWPNRAB) | Funded 10 USDC, report approved, released |
+
+Each release split the 10 USDC on-chain: **9.87 USDC to the researcher**, 0.10 USDC (1%) to the BountyBox platform and 0.03 USDC (0.3%) to Trustless Work.
+
+| Step | Who | What happens |
 |---|---|---|
 | Create + fund 10 USDC | Company wallet | Escrow balance 10.00 USDC |
 | Mark report as done | Researcher wallet | Milestone completed |
-| Approve + release | Company wallet | **Researcher received 9.87 USDC**, platform 0.10 USDC (1%), Trustless Work 0.03 USDC (0.3%) |
-
-- Escrow contract: `CAI22JXA4I…NRAB` _(replace with the full ID and a link: `https://stellar.expert/explorer/testnet/contract/<ID>`)_
-- Researcher wallet: `GBZNPWOBGP…N7N3`
+| Approve + release | Company wallet | Researcher receives 9.87 USDC |
 
 ---
 
