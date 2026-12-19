@@ -47,9 +47,18 @@ export const useInitializeEscrowSchema = () => {
           .min(1, {
             message: "Dispute resolver is required.",
           })
-          .refine((value) => isValidWallet(value), {
-            message: "Dispute resolver must be a valid wallet.",
-          }),
+          // laudo-test: also accept a contract address (C...), so a Laudo
+          // dispute-resolver contract can be set instead of a wallet.
+          .refine(
+            (value) =>
+              isValidWallet(value) ||
+              (value.length === 56 &&
+                value[0] === "C" &&
+                /^[A-Z2-7]+$/.test(value)),
+            {
+              message: "Dispute resolver must be a valid wallet or contract.",
+            }
+          ),
         receiver: z
           .string()
           .min(1, {

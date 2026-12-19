@@ -118,3 +118,12 @@ export const signTransaction = async ({
 
   return signedTxXdr;
 };
+
+/**
+ * laudo-test: the initialised Stellar Wallets Kit (static API), so Laudo's
+ * kitSigner can use it to sign transactions and auth entries.
+ */
+export const getWalletKit = async () => {
+  const { StellarWalletsKit } = await loadWalletKit();
+  return StellarWalletsKit;
+};
