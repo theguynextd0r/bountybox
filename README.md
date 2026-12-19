@@ -74,6 +74,23 @@ Each release split the 10 USDC on-chain: **9.87 USDC to the researcher**, 0.10 U
 | Mark report as done | Researcher wallet | Milestone completed |
 | Approve + release | Company wallet | Researcher receives 9.87 USDC |
 
+### Experimental: disputes without a single key (test bounty BB-004)
+
+In the main flow, one neutral reviewer's wallet resolves disputes. BountyBox was also tested with [Laudo](https://github.com/phoenix-2203/laudo), a dispute contract built on Trustless Work, as an escrow's dispute resolver instead. Both sides seal offers first; if they overlap, Laudo pays the midpoint. Otherwise a panel both sides agreed to votes, and if nobody acts, an agreed default split is paid.
+
+It was tested on one testnet bounty, separate from the main flow, on the `laudo-test` branch:
+
+| Step | Transaction |
+|---|---|
+| Escrow BB-004 (Laudo as dispute resolver) | [`CAX56GF3…N2UC`](https://stellar.expert/explorer/testnet/contract/CAX56GF3QQZCBEKUC5BB3Q54DDIMXZSBIHQRBR2CGP77IUYMZGOTN2UC) |
+| Dispute terms signed by both sides before funding | [`693335a9…`](https://stellar.expert/explorer/testnet/tx/693335a9960892b3ffff7f11f0de414e603c8c2e5a14f65d5d08e9b0af4d9f09) |
+| Case opened | [`dbee1fa0…`](https://stellar.expert/explorer/testnet/tx/dbee1fa0b5b5bee0e5076769ed06485dc44f704c69f9a96fb91fc0ac07fa5806) |
+| Offers 60% max / 40% min overlapped, settled 50/50, paid with no resolver key | [`ca261ea8…`](https://stellar.expert/explorer/testnet/tx/ca261ea82c32314e34e264461bb5989123d431915a38cd2e1dfecd7afa68a36b) |
+
+The 10 USDC was split on-chain: researcher 4.935 USDC, company 4.935 USDC, BountyBox platform fee 0.10, Trustless Work 0.03. Six minutes from case opened to paid.
+
+The main bounty flow is unchanged; this is a tested option for a later release. Thanks to the Laudo team for the integration.
+
 ---
 
 ## Run it locally
@@ -114,6 +131,7 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS · shadcn/ui · Trustless W
 
 - Bounty pages for researchers to browse open programmes
 - Severity tiers (low / medium / high / critical) as multi-release milestones
+- Panel-based dispute resolution with Laudo (tested on BB-004, see above)
 - Private report hashing on-chain, so researchers can prove *when* they reported a bug
 - Passkey / embedded wallets so companies can fund bounties without a seed phrase
 
